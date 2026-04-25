@@ -1,5 +1,5 @@
 # Python image to use
-FROM python:3.12-slim.
+FROM --platform=linux/amd64 python:3.11-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1
 #Makes Python logs appear immediately in Docker logs instead of being buffered.
