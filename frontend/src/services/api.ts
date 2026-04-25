@@ -8,6 +8,29 @@ export type ApiErrorResponse = {
   message?: string;
 };
 
+export type LogEntry = {
+  timestamp: string;
+  user?: string | null;
+  src_ip: string;
+  event_type: string;
+  status: string;
+  url: string;
+  http_method?: string | null;
+  status_code: string;
+  user_agent: string;
+  raw_message: string;
+  isBurst?: boolean;
+  isBurstAnomaly?: boolean;
+};
+
+export type AnomalyFinding = {
+  anomaly_type: string;
+  severity: string;
+  confidence?: number;
+  description: string;
+  affected_entries?: LogEntry[];
+};
+
 export type AnalysisResult = {
   metadata?: {
     filename?: string;
@@ -20,12 +43,10 @@ export type AnalysisResult = {
   failure_count?: number;
   top_active_users?: [string, number][];
   top_source_ips?: [string, number][];
+  request_counts_per_min?: [string, number][];
   request_counts_per_second?: [string, number][];
-  file_name?: string;
-  record_count?: number;
-  records?: unknown[];
-  message?: string;
-  [key: string]: unknown;
+  anomalies?: AnomalyFinding[];
+  logs?: LogEntry[];
 };
 
 async function parseJsonResponse<T>(response: Response): Promise<T> {

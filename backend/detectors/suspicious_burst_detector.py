@@ -1,8 +1,8 @@
-"""Detect suspicious login sequences."""
+"""Detect suspicious bursts sequences."""
 
-from collections import defaultdict, deque
+from collections import defaultdict
 from datetime import timedelta
-from typing import Deque, Dict, Iterable, List, Optional, Tuple
+from typing import Iterable, List
 
 from data_model.log_entry import LogEntry, AnomalyFinding
 from detectors.base_detector import BaseDetector
@@ -11,17 +11,17 @@ from detectors.base_detector import BaseDetector
 WINDOW = 60
 THRESHOLD = 5 
 
-class SuspiciousLoginDetector(BaseDetector):
+class SuspiciousBurstDetector(BaseDetector):
     """Detect failed logins followed by success for the same user and source IP."""
 
-    name = "suspicious_login_detector"
-    anomaly_type = "suspicious_login"
+    name = "suspicious_burst_detector"
+    anomaly_type = "suspicious_burst"
 
     def __init__(self, window: timedelta = WINDOW, threshold: int = THRESHOLD) -> None:
         self.window = window
         self.threshold = threshold
 
-    def detect(self, entries: Iterable[LogEntry]) -> List[AnomalyFinding]:
+    def detect(self, entries: Iterable[LogEntry]) -> tuple[List[AnomalyFinding], List[LogEntry]]:
         entries_by_ip = defaultdict(list)
 
         for log in entries:
@@ -46,8 +46,6 @@ class SuspiciousLoginDetector(BaseDetector):
                 if count > self.threshold:
                     confidence = self.calculate_burst_confidence(count)
 
-                    for i in range(left, right + 1):
-                        logs[i].is_suspicious = True
 
                     window_key = (
                         src_ip,
@@ -57,7 +55,8 @@ class SuspiciousLoginDetector(BaseDetector):
 
                     if window_key not in seen_windows:
                         seen_windows.add(window_key)
-
+                        for log in logs[left:right + 1]:
+                            log.isBurstAnomaly = True
                         findings.append(
                             AnomalyFinding(
                                 anomaly_type="UNUSUAL_REQUEST_BURST",
@@ -70,8 +69,8 @@ class SuspiciousLoginDetector(BaseDetector):
                                 affected_entries=logs[left:right + 1],
                             )
                         )
-
-        return findings
+        flat = [item for sublist in entries_by_ip.values() for item in sublist]
+        return findings,list(flat)
     
     def calculate_burst_confidence(self,count: int) -> int:
         ratio = count / self.threshold

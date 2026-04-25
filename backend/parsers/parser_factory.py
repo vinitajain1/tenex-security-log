@@ -11,9 +11,9 @@ class ParserFactory:
     }
 
     @classmethod
-    def get_parser(cls, file_extension: str):
+    def get_parser(self, file_extension: str):
         try:
-            parser_class = cls._parsers[file_extension]
+            parser_class = self._parsers[file_extension]
         except KeyError as error:
             raise ValueError("Invalid file type. Allowed file is: .log") from error
 

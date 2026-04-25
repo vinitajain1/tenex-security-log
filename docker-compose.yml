@@ -1,0 +1,30 @@
+services:
+  backend:
+    build:
+      context: ./backend # use the docker file inside the ./backend folder
+    ports:
+      - "8000:8000" # map 8000 port on my computer to the backend container. So backend available at http://localhost:8000
+    environment:
+      FLASK_ENV: development
+      FLASK_DEBUG: "1"
+    volumes:
+      - ./backend:/app
+    command: flask --app app run --debug --host 0.0.0.0 --port 8000
+
+  frontend:
+    build:
+      context: ./frontend
+    depends_on: # starts backend container before fontend container
+      - backend
+    ports:
+      - "5173:5173" #Maps Vite’s dev server port to your machine.
+    #Inside Docker Compose, services can reach each other by service name. So the frontend container can call http://backend:8000
+    environment:
+      VITE_BACKEND_PROXY_TARGET: http://backend:8000 #This tells Vite where the backend lives inside Docker.
+    volumes:
+      - ./frontend:/app
+      - frontend_node_modules:/app/node_modules
+    command: npm run dev -- --host 0.0.0.0
+
+volumes:
+  frontend_node_modules:

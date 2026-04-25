@@ -1,7 +1,7 @@
 """Parser for plain text key-value security logs."""
 
 import shlex
-from collections import Counter
+from collections import Counter, defaultdict
 from datetime import datetime
 from pathlib import Path
 
@@ -28,14 +28,14 @@ class LogParser(BaseParser):
         source_ips = [entry.src_ip for entry in entries if entry.src_ip]
         event_types = Counter(entry.event_type for entry in entries if entry.event_type)
         statuses = Counter(entry.status for entry in entries if entry.status)
-
+        
         metadata = FileMetadata(
             filename=filename or "uploaded.log",
             total_entries=len(entries),
             unique_users=len(set(users)),
             unique_src_ips=len(set(source_ips)),
         )
-
+        anomalies,updatedLogs = detect_anomalies(entries)
         return LogSummary(
             metadata=metadata,
             event_type_counts=dict(event_types),
@@ -43,8 +43,9 @@ class LogParser(BaseParser):
             failure_count=statuses.get("failed", 0),
             top_active_users=Counter(users).most_common(5),
             top_source_ips=Counter(source_ips).most_common(5),
-            request_counts_per_second=_count_requests_per_second(entries),
-            anomalies=detect_anomalies(entries),
+            request_counts_per_min=_count_requests_per_min(entries),
+            anomalies=anomalies,
+            logs=updatedLogs
         )
 
 
@@ -67,7 +68,7 @@ def _parse_line(raw_line, line_number):
         status_code=fields.get("status_code", ""),
         user_agent=fields.get("agent", ""),
         raw_message=raw_line,
-        isSuspicious=False
+        isBurstAnomaly=False
     )
 
 
@@ -95,10 +96,9 @@ def _empty_to_none(value):
     return value if value else None
 
 
-def _count_requests_per_second(entries):
-    request_counts = Counter(
-        entry.timestamp.replace(microsecond=0).isoformat().replace("+00:00", "Z")
-        for entry in entries
-    )
-
+def _count_requests_per_min(entries):
+    request_counts = defaultdict(int)
+    for entry in entries:
+        minute_key = entry.timestamp.replace(second=0, microsecond=0)
+        request_counts[minute_key] += 1
     return sorted(request_counts.items())

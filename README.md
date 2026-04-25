@@ -10,6 +10,14 @@ Full-stack starter for a security log application.
 
 ## Setup
 
+Run both apps with Docker:
+
+```bash
+docker compose up --build
+```
+
+Open `http://localhost:5173` for the frontend. The backend is available at `http://localhost:8000`.
+
 Copy the example environment file:
 
 ```bash

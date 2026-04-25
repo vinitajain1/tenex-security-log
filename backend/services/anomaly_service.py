@@ -1,13 +1,13 @@
 """Run anomaly detection strategies against parsed log entries."""
 
-from typing import Iterable, List
+from typing import Iterable, List, Tuple
 
 from data_model.log_entry import LogEntry, AnomalyFinding
-from detectors.suspicious_login_detector import SuspiciousLoginDetector
+from detectors.suspicious_burst_detector import SuspiciousBurstDetector
 
 
 DEFAULT_DETECTORS = (
-    SuspiciousLoginDetector(),
+    SuspiciousBurstDetector(),
 )
 
 
@@ -17,16 +17,17 @@ class AnomalyDetectionContext:
     def __init__(self, detectors = DEFAULT_DETECTORS) -> None:
         self.detectors = detectors
 
-    def detect(self, entries: Iterable[LogEntry]) -> List[AnomalyFinding]:
-        entry_list = list(entries)
+    def detect(self, entries: Iterable[LogEntry]) -> Tuple[List[AnomalyFinding], List[LogEntry]]:
         findings: List[AnomalyFinding] = []
 
         for detector in self.detectors:
-            findings.extend(detector.detect(entry_list))
+            entry_list = list(entries)
+            detector_findings, entry_list = detector.detect(entry_list)
+            findings.extend(detector_findings)
 
-        return findings
+        return findings, entry_list
 
 
-def detect_anomalies(entries: Iterable[LogEntry]) -> List[AnomalyFinding]:
+def detect_anomalies(entries: Iterable[LogEntry]) -> Tuple[List[AnomalyFinding], List[LogEntry]]:
     """Run all configured anomaly detection strategies."""
     return AnomalyDetectionContext().detect(entries)
