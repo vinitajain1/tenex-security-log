@@ -7,6 +7,7 @@ from pathlib import Path
 
 from parsers.base_parser import BaseParser
 from data_model.log_entry import LogEntry, FileMetadata, LogSummary
+from services.anomaly_service import detect_anomalies
 
 
 class LogParser(BaseParser):
@@ -42,6 +43,8 @@ class LogParser(BaseParser):
             failure_count=statuses.get("failed", 0),
             top_active_users=Counter(users).most_common(5),
             top_source_ips=Counter(source_ips).most_common(5),
+            request_counts_per_second=_count_requests_per_second(entries),
+            anomalies=detect_anomalies(entries),
         )
 
 
@@ -64,6 +67,7 @@ def _parse_line(raw_line, line_number):
         status_code=fields.get("status_code", ""),
         user_agent=fields.get("agent", ""),
         raw_message=raw_line,
+        isSuspicious=False
     )
 
 
@@ -90,3 +94,11 @@ def _parse_key_value_fields(parts):
 def _empty_to_none(value):
     return value if value else None
 
+
+def _count_requests_per_second(entries):
+    request_counts = Counter(
+        entry.timestamp.replace(microsecond=0).isoformat().replace("+00:00", "Z")
+        for entry in entries
+    )
+
+    return sorted(request_counts.items())

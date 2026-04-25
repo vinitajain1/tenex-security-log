@@ -18,11 +18,6 @@ def create_app() -> Flask:
         """Basic service check while the API is being built out."""
         return jsonify({"message": "Hello from TENEX SECURITY SERVICES"})
 
-    @app.get("/api/health")
-    def health():
-        """Report API availability without checking external dependencies."""
-        return jsonify({"service": "tenex-security-log-api", "status": "ok"})
-
     return app
 
 

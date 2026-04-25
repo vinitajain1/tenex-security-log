@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 from datetime import datetime
-from typing import Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 
 @dataclass
@@ -15,6 +15,7 @@ class LogEntry:
     status_code: str
     user_agent: str
     raw_message: str
+    isSuspicious:bool
 
 
 @dataclass
@@ -25,6 +26,16 @@ class FileMetadata:
     unique_src_ips: int
 
 
+
+@dataclass
+class AnomalyFinding:
+    anomaly_type: str
+    severity: str
+    confidence:float
+    description: str
+    affected_entries: List[LogEntry]
+
+
 @dataclass
 class LogSummary:
     metadata: FileMetadata
@@ -33,3 +44,5 @@ class LogSummary:
     failure_count: int
     top_active_users: List[Tuple[str, int]]
     top_source_ips: List[Tuple[str, int]]
+    request_counts_per_second: List[Tuple[str, int]]
+    anomalies: List[AnomalyFinding]

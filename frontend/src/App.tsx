@@ -1,82 +1,74 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 
-type HealthResponse = {
-  service: string;
-  status: string;
-};
-
-const defaultHealth: HealthResponse = {
-  service: 'tenex-security-log-api',
-  status: 'checking',
-};
+import { FileUpload } from './components/FileUpload';
+import { Login } from './components/Login';
+import { ResultsDisplay } from './components/ResultsDisplay';
+import { AnalysisResult, login, uploadLogFile } from './services/api';
 
 function App() {
-  const [health, setHealth] = useState<HealthResponse>(defaultHealth);
+  const [token, setToken] = useState<string | null>(null);
+  const [loginError, setLoginError] = useState('');
+  const [uploadError, setUploadError] = useState('');
+  const [analysisResult, setAnalysisResult] = useState<AnalysisResult | null>(null);
+  const [isLoggingIn, setIsLoggingIn] = useState(false);
+  const [isUploading, setIsUploading] = useState(false);
 
-  useEffect(() => {
-    fetch('/api/health')
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error(`Health check failed with ${response.status}`);
-        }
+  const handleLogin = async (username: string, password: string) => {
+    setIsLoggingIn(true);
+    setLoginError('');
 
-        return response.json() as Promise<HealthResponse>;
-      })
-      .then(setHealth)
-      .catch(() => {
-        setHealth({
-          ...defaultHealth,
-          status: 'offline',
-        });
-      });
-  }, []);
+    try {
+      const response = await login(username, password);
+      setToken(response.token);
+    } catch (error) {
+      setToken(null);
+      setLoginError(error instanceof Error ? error.message : 'Unable to sign in.');
+    } finally {
+      setIsLoggingIn(false);
+    }
+  };
 
-  const isOnline = health.status === 'ok';
+  const handleUpload = async (file: File) => {
+    setIsUploading(true);
+    setUploadError('');
+
+    try {
+      const result = await uploadLogFile(file, token ?? undefined);
+      setAnalysisResult(result);
+    } catch (error) {
+      setAnalysisResult(null);
+      setUploadError(error instanceof Error ? error.message : 'Unable to analyze the file.');
+    } finally {
+      setIsUploading(false);
+    }
+  };
 
   return (
-    <main className="min-h-screen bg-slate-950 text-slate-100">
-      <section className="mx-auto flex min-h-screen w-full max-w-5xl flex-col justify-center px-6 py-12">
-        <p className="text-sm font-semibold uppercase tracking-[0.18em] text-cyan-300">
-          Tenex Security Log
-        </p>
-        <h1 className="mt-4 max-w-3xl text-4xl font-semibold leading-tight sm:text-6xl">
-          Security event intake, review, and response tracking.
-        </h1>
-        <div className="mt-10 grid gap-4 sm:grid-cols-3">
-          <StatusTile label="Frontend" value="React + TypeScript" state="ready" />
-          <StatusTile label="Backend" value={health.service} state={health.status} />
-          <StatusTile label="Processing" value="In-memory" state="stateless" />
-        </div>
-        <div className="mt-8 rounded-lg border border-slate-800 bg-slate-900/70 p-5">
-          <div className="flex items-center gap-3">
-            <span
-              className={`h-3 w-3 rounded-full ${isOnline ? 'bg-emerald-400' : 'bg-amber-400'}`}
-            />
-            <p className="text-sm text-slate-300">
-              API status: <span className="font-medium text-slate-100">{health.status}</span>
+    <main className="min-h-screen bg-zinc-100 text-zinc-950">
+      <section className="mx-auto w-full max-w-6xl px-5 py-8 sm:px-6 lg:px-8">
+        <header className="mb-8 flex flex-col gap-4 border-b border-zinc-200 pb-6 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-teal-700">
+              Tenex Security Log
             </p>
           </div>
+          <div className="rounded-full border border-zinc-200 bg-white px-4 py-2 text-sm font-medium text-zinc-700 shadow-sm">
+            {token ? 'Authenticated' : 'Sign in required'}
+          </div>
+        </header>
+
+        <div className="grid gap-6 lg:grid-cols-2">
+          <Login isLoading={isLoggingIn} error={loginError} onSubmit={handleLogin} />
+          <FileUpload
+            disabled={!token}
+            isLoading={isUploading}
+            error={uploadError || (!token ? 'Sign in before uploading a log file.' : undefined)}
+            onUpload={handleUpload}
+          />
+          <ResultsDisplay result={analysisResult} isLoading={isUploading} />
         </div>
       </section>
     </main>
-  );
-}
-
-function StatusTile({
-  label,
-  value,
-  state,
-}: {
-  label: string;
-  value: string;
-  state: string;
-}) {
-  return (
-    <div className="rounded-lg border border-slate-800 bg-slate-900 p-5">
-      <p className="text-sm text-slate-400">{label}</p>
-      <p className="mt-2 text-lg font-semibold text-slate-50">{value}</p>
-      <p className="mt-3 text-xs uppercase tracking-wide text-cyan-300">{state}</p>
-    </div>
   );
 }
 

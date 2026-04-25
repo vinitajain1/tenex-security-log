@@ -5,8 +5,8 @@ import jwt
 
 # Temporary local credentials for early API testing.
 SECRET_KEY = "super-secret-key"
-VALID_USERNAME = "TENEXROCKS"
-VALID_PASSWORD = "10xrocks"
+VALID_USERNAME = "vinita"
+VALID_PASSWORD = "vinita"
 
 
 def authenticate_user(username: Optional[str], password: Optional[str]) -> Optional[str]:
