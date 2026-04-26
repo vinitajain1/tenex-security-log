@@ -162,7 +162,7 @@ Start the backend:
 cd backend
 python -m venv venv
 source venv/bin/activate
-pip install -r requirements.txt
+pip3 install -r requirements.txt
 gunicorn app:app
 ```
 
