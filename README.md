@@ -202,8 +202,8 @@ http://localhost:5173
 Use these local test credentials:
 
 ```text
-Username: vinita
-Password: vinita
+Username: TENEXROCKS
+Password: 10XROCKS
 ```
 
 After signing in, upload the sample log file from:
