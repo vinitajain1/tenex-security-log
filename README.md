@@ -1,6 +1,6 @@
 # Tenex Security Log
 
-Full-stack security log analysis application for uploading log files, parsing entries, detecting request burst anomalies, and reviewing results in a React dashboard.
+Full-stack security log analysis application SOC analysts for uploading log files, parsing entries, detecting request burst anomalies, and reviewing results in a React dashboard.
 
 ## Index
 
