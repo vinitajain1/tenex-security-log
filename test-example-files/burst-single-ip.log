@@ -1,0 +1,13 @@
+2026-04-24T10:00:00Z src_ip=198.51.100.10 user=analyst event=page_access status=success method=GET url=/dashboard status_code=200 agent=Chrome
+2026-04-24T10:00:04Z src_ip=198.51.100.10 user=analyst event=page_access status=success method=GET url=/reports status_code=200 agent=Chrome
+2026-04-24T10:00:08Z src_ip=198.51.100.10 user=analyst event=page_access status=success method=GET url=/alerts status_code=200 agent=Chrome
+2026-04-24T10:00:12Z src_ip=198.51.100.10 user=analyst event=page_access status=success method=GET url=/cases status_code=200 agent=Chrome
+2026-04-24T10:00:16Z src_ip=198.51.100.10 user=analyst event=page_access status=success method=GET url=/users status_code=200 agent=Chrome
+2026-04-24T10:00:20Z src_ip=198.51.100.10 user=analyst event=page_access status=success method=GET url=/settings status_code=200 agent=Chrome
+2026-04-24T10:00:24Z src_ip=198.51.100.10 user=analyst event=page_access status=success method=GET url=/exports status_code=200 agent=Chrome
+2026-04-24T10:00:28Z src_ip=198.51.100.10 user=analyst event=page_access status=success method=GET url=/audit status_code=200 agent=Chrome
+2026-04-24T10:00:32Z src_ip=198.51.100.10 user=analyst event=page_access status=success method=GET url=/integrations status_code=200 agent=Chrome
+2026-04-24T10:00:36Z src_ip=198.51.100.10 user=analyst event=page_access status=success method=GET url=/api/tokens status_code=200 agent=Chrome
+2026-04-24T10:00:40Z src_ip=198.51.100.10 user=analyst event=page_access status=success method=GET url=/admin status_code=200 agent=Chrome
+2026-04-24T10:02:00Z src_ip=203.0.113.8 user=carol event=login status=success method=POST url=/login status_code=200 agent=Firefox
+2026-04-24T10:03:00Z src_ip=203.0.113.9 user=dave event=page_access status=success method=GET url=/dashboard status_code=200 agent=Safari

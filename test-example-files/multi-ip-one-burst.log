@@ -1,0 +1,14 @@
+2026-04-24T13:00:00Z src_ip=198.51.100.40 user=gina event=page_access status=success method=GET url=/dashboard status_code=200 agent=Chrome
+2026-04-24T13:00:05Z src_ip=198.51.100.40 user=gina event=page_access status=success method=GET url=/reports status_code=200 agent=Chrome
+2026-04-24T13:00:10Z src_ip=198.51.100.40 user=gina event=page_access status=success method=GET url=/alerts status_code=200 agent=Chrome
+2026-04-24T13:00:15Z src_ip=198.51.100.40 user=gina event=page_access status=success method=GET url=/cases status_code=200 agent=Chrome
+2026-04-24T13:00:20Z src_ip=198.51.100.40 user=gina event=page_access status=success method=GET url=/users status_code=200 agent=Chrome
+2026-04-24T13:00:25Z src_ip=198.51.100.40 user=gina event=page_access status=success method=GET url=/settings status_code=200 agent=Chrome
+2026-04-24T13:00:30Z src_ip=198.51.100.40 user=gina event=page_access status=success method=GET url=/exports status_code=200 agent=Chrome
+2026-04-24T13:00:35Z src_ip=198.51.100.40 user=gina event=page_access status=success method=GET url=/audit status_code=200 agent=Chrome
+2026-04-24T13:00:40Z src_ip=198.51.100.40 user=gina event=page_access status=success method=GET url=/integrations status_code=200 agent=Chrome
+2026-04-24T13:00:45Z src_ip=198.51.100.40 user=gina event=page_access status=success method=GET url=/api/tokens status_code=200 agent=Chrome
+2026-04-24T13:00:50Z src_ip=198.51.100.40 user=gina event=page_access status=success method=GET url=/admin status_code=200 agent=Chrome
+2026-04-24T13:00:00Z src_ip=203.0.113.40 user=hank event=page_access status=success method=GET url=/dashboard status_code=200 agent=Firefox
+2026-04-24T13:00:20Z src_ip=203.0.113.41 user=iris event=page_access status=success method=GET url=/reports status_code=200 agent=Safari
+2026-04-24T13:00:40Z src_ip=203.0.113.42 user=jack event=page_access status=success method=GET url=/alerts status_code=200 agent=Edge

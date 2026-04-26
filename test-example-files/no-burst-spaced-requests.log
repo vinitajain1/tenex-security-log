@@ -1,0 +1,10 @@
+2026-04-24T11:00:00Z src_ip=198.51.100.20 user=erin event=page_access status=success method=GET url=/dashboard status_code=200 agent=Chrome
+2026-04-24T11:01:10Z src_ip=198.51.100.20 user=erin event=page_access status=success method=GET url=/reports status_code=200 agent=Chrome
+2026-04-24T11:02:20Z src_ip=198.51.100.20 user=erin event=page_access status=success method=GET url=/alerts status_code=200 agent=Chrome
+2026-04-24T11:03:30Z src_ip=198.51.100.20 user=erin event=page_access status=success method=GET url=/cases status_code=200 agent=Chrome
+2026-04-24T11:04:40Z src_ip=198.51.100.20 user=erin event=page_access status=success method=GET url=/users status_code=200 agent=Chrome
+2026-04-24T11:05:50Z src_ip=198.51.100.20 user=erin event=page_access status=success method=GET url=/settings status_code=200 agent=Chrome
+2026-04-24T11:07:00Z src_ip=198.51.100.20 user=erin event=page_access status=success method=GET url=/exports status_code=200 agent=Chrome
+2026-04-24T11:08:10Z src_ip=198.51.100.20 user=erin event=page_access status=success method=GET url=/audit status_code=200 agent=Chrome
+2026-04-24T11:09:20Z src_ip=198.51.100.20 user=erin event=page_access status=success method=GET url=/integrations status_code=200 agent=Chrome
+2026-04-24T11:10:30Z src_ip=198.51.100.20 user=erin event=page_access status=success method=GET url=/api/tokens status_code=200 agent=Chrome
