@@ -1,5 +1,5 @@
 # Tenex Security Log
-
+APP URL: https://tenex-security-log.vercel.app/
 Full-stack security log analysis application SOC analysts for uploading log files, parsing entries, detecting request burst anomalies, and reviewing results in a React dashboard.
 
 ## Index
