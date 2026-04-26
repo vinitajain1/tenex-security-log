@@ -50,7 +50,7 @@ Functional Requirements
 
 The backend is structured around parser factory and anomaly detector strategy patterns, making it easy to add new file parsers or detection rules without rewriting the upload flow.
 
-Excalidraw: [docs/backend-class-diagram.excalidraw](docs/backend-class-diagram.excalidraw).
+Excalidraw: [Open the backend class diagram in Excalidraw](https://excalidraw.com/#json=https%3A%2F%2Fraw.githubusercontent.com%2Fvinitajain1%2Ftenex-security-log%2Fmain%2Fdocs%2Fbackend-class-diagram.excalidraw).
 
 ## Anomaly Detection Algorithm
 
