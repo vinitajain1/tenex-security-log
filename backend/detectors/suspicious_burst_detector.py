@@ -103,8 +103,8 @@ class SuspiciousBurstDetector(BaseDetector):
                 if not finding.description:
                     finding.description = (
                         f"IP {src_ip} showed extreme activity (Z-Score: {finding.max_z_score:.2f}). "
-                        f"The burst of {len(finding.affected_entries)} requests is significantly "
-                        f"higher than the file average of {mean_freq:.2f} per window."
+                        f"The burst of {len(finding.affected_entries)} requests is "
+                        f"higher than the threshold of {self.threshold}. File average is {mean_freq:.2f} per window."
                     )
 
         return all_findings, entries
